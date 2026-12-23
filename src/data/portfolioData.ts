@@ -192,7 +192,7 @@ export const PROJECTS: ProjectEntry[] = [
     componentConnection:
       'Just as a superbike cockpit surfaces boost, revs, and telemetry in one glance, Limitroom keeps AI coding quotas and reset windows visible without leaving your workspace.',
     partImage: '/assets/h2r-part-cockpit.png',
-    cameraTarget: { x: 1.48, y: 0.96, z: 2.5, detachX: 0.48, detachY: 0.36, detachZ: 0.52 },
+    cameraTarget: { x: 1.55, y: 0.65, z: 4.95, detachX: 0.22, detachY: 0.22, detachZ: 0.36 },
   },
   {
     id: 'veil',
@@ -223,7 +223,7 @@ export const PROJECTS: ProjectEntry[] = [
     componentConnection:
       'The layered carbon fairing shields the chassis while channeling airflow cleanly. VEIL acts as a deterministic privacy shell around messy hospital records—stripping personal identifiers while preserving clinical substance.',
     partImage: '/assets/h2r-part-fairing.png',
-    cameraTarget: { x: 1.78, y: 0.34, z: 2.4, detachX: 0.54, detachY: 0.14, detachZ: 0.62 },
+    cameraTarget: { x: 1.75, y: 0.28, z: 4.95, detachX: 0.26, detachY: 0.14, detachZ: 0.42 },
   },
   {
     id: 'ayu',
@@ -254,7 +254,7 @@ export const PROJECTS: ProjectEntry[] = [
     componentConnection:
       'Engine telemetry reads subtle deviations against operating baselines before failure occurs. AYU explores comparing patient vitals against their own 7-day baseline alongside NEWS2 and qSOFA concepts.',
     partImage: '/assets/h2r-part-engine.png',
-    cameraTarget: { x: -0.18, y: -0.04, z: 2.45, detachX: -0.1, detachY: 0.14, detachZ: 0.68 },
+    cameraTarget: { x: 0.22, y: 0.15, z: 4.95, detachX: -0.06, detachY: 0.14, detachZ: 0.44 },
   },
   {
     id: 'wapas',
@@ -285,7 +285,7 @@ export const PROJECTS: ProjectEntry[] = [
     componentConnection:
       'High-performance radial calipers and drilled twin rotors deliver decisive intervention under pressure. W.A.P.A.S. intercepts suspicious fraud links and organizes post-incident evidence for bank recovery.',
     partImage: '/assets/h2r-part-brakes.png',
-    cameraTarget: { x: 2.1, y: -0.78, z: 2.4, detachX: 0.5, detachY: -0.14, detachZ: 0.65 },
+    cameraTarget: { x: 2.35, y: -0.22, z: 5.15, detachX: -0.15, detachY: 0.16, detachZ: 0.42 },
   },
   {
     id: 'syntaxlab',
@@ -315,7 +315,7 @@ export const PROJECTS: ProjectEntry[] = [
     componentConnection:
       'A transmission translates raw mechanical motion through exact gear ratios into controlled output. SyntaXLab is an early foundation exploring how custom syntax mappings are validated before future parsing and execution stages.',
     partImage: '/assets/h2r-part-gearbox.png',
-    cameraTarget: { x: -0.58, y: -0.66, z: 2.45, detachX: -0.34, detachY: -0.18, detachZ: 0.68 },
+    cameraTarget: { x: -0.12, y: -0.18, z: 5.15, detachX: -0.14, detachY: 0.12, detachZ: 0.44 },
   },
 ];
 

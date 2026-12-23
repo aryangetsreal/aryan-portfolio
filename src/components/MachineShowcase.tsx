@@ -25,6 +25,7 @@ const MACHINE_VERTEX_SHADER = `
 
 const MACHINE_FRAGMENT_SHADER = `
   uniform sampler2D uMap;
+  uniform vec2 uTexelSize;
   uniform float uTime;
   uniform float uBrightness;
   uniform float uHighlight;
@@ -34,7 +35,14 @@ const MACHINE_FRAGMENT_SHADER = `
     vec4 tex = texture2D(uMap, vUv);
     if (tex.a < 0.02) discard;
 
-    vec3 col = tex.rgb;
+    // Subtle GPU unsharp tap to preserve metallic & carbon crispness under zoom
+    vec3 n = texture2D(uMap, vUv + vec2(0.0, uTexelSize.y)).rgb;
+    vec3 s = texture2D(uMap, vUv - vec2(0.0, uTexelSize.y)).rgb;
+    vec3 e = texture2D(uMap, vUv + vec2(uTexelSize.x, 0.0)).rgb;
+    vec3 w = texture2D(uMap, vUv - vec2(uTexelSize.x, 0.0)).rgb;
+    vec3 sharp = clamp(tex.rgb + (tex.rgb * 4.0 - (n + s + e + w)) * 0.18, 0.0, 1.0);
+
+    vec3 col = sharp;
     float lum = dot(col, vec3(0.299, 0.587, 0.114));
 
     // Sweeping garage shop-light specular reflection across bodywork & exhaust
@@ -106,7 +114,7 @@ function evaluateTimeline(p: number): TimelineEval {
     gearbox: 0,
   };
 
-  const wideCam = { x: 0.0, y: 0.12, z: 5.35, lookX: 0.0, lookY: -0.02 };
+  const wideCam = { x: 0.0, y: 0.36, z: 7.25, lookX: 0.0, lookY: 0.24 };
 
   if (p < INTRO_END) {
     const approach = smoothstep(0.05, INTRO_END, p);
@@ -115,9 +123,9 @@ function evaluateTimeline(p: number): TimelineEval {
       chapter: -1,
       camX: wideCam.x + (first.x * 0.35 - wideCam.x) * approach,
       camY: wideCam.y + (first.y * 0.35 - wideCam.y) * approach,
-      camZ: wideCam.z + (4.35 - wideCam.z) * approach,
+      camZ: wideCam.z + (5.75 - wideCam.z) * approach,
       lookX: wideCam.lookX + 0.35 * approach,
-      lookY: wideCam.lookY + first.y * 0.25 * approach,
+      lookY: wideCam.lookY + (first.y * 0.35 - wideCam.lookY) * approach,
       detaches,
       activePart: null,
       reportOpacity: 0,
@@ -131,8 +139,8 @@ function evaluateTimeline(p: number): TimelineEval {
       chapter: 5,
       camX: last.x + (wideCam.x - last.x) * pullBack,
       camY: last.y + (wideCam.y - last.y) * pullBack,
-      camZ: last.z + (5.45 - last.z) * pullBack,
-      lookX: last.x + 0.95 * (1 - pullBack),
+      camZ: last.z + (7.25 - last.z) * pullBack,
+      lookX: last.x + 0.85 * (1 - pullBack),
       lookY: last.y + (wideCam.lookY - last.y) * pullBack,
       detaches,
       activePart: null,
@@ -148,19 +156,20 @@ function evaluateTimeline(p: number): TimelineEval {
 
   const prevTarget =
     idx === 0
-      ? { x: target.x * 0.35, y: target.y * 0.35, z: 4.35 }
+      ? { x: target.x * 0.35, y: target.y * 0.35, z: 5.75 }
       : PROJECTS[idx - 1].cameraTarget;
 
   const camArrive = smoothstep(0.0, 0.24, local);
-  const framingOffsetX = 1.02;
+  const framingOffsetX = 0.88;
+  const framingOffsetY = -0.14;
 
   const camX = prevTarget.x + (target.x - prevTarget.x) * camArrive;
   const camY = prevTarget.y + (target.y - prevTarget.y) * camArrive;
   const camZ = prevTarget.z + (target.z - prevTarget.z) * camArrive;
   const prevLookX = idx === 0 ? 0.35 : prevTarget.x + framingOffsetX;
   const lookX = prevLookX + (target.x + framingOffsetX - prevLookX) * camArrive;
-  const prevLookY = idx === 0 ? target.y * 0.25 : prevTarget.y;
-  const lookY = prevLookY + (target.y - prevLookY) * camArrive;
+  const prevLookY = idx === 0 ? target.y * 0.35 : prevTarget.y + framingOffsetY;
+  const lookY = prevLookY + (target.y + framingOffsetY - prevLookY) * camArrive;
 
   let detach = 0;
   if (local < 0.38) {
@@ -375,7 +384,7 @@ export function MachineShowcase() {
     scene.fog = new THREE.FogExp2(0x060807, 0.036);
 
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 60);
-    camera.position.set(0, 0.12, 5.35);
+    camera.position.set(0, 0.36, 7.25);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -384,34 +393,40 @@ export function MachineShowcase() {
     renderer.toneMappingExposure = 1.1;
     mount.appendChild(renderer.domElement);
 
+    const maxAnisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
     const loader = new THREE.TextureLoader();
 
     // 1. Crisp Dark Garage Wall Backdrop (z = -4.1)
     const garageTex = loader.load('/assets/garage-dark.jpg');
     garageTex.colorSpace = THREE.SRGBColorSpace;
+    garageTex.anisotropy = maxAnisotropy;
     const garageBackdrop = new THREE.Mesh(
-      new THREE.PlaneGeometry(18.5, 12.7),
+      new THREE.PlaneGeometry(21.5, 14.8),
       new THREE.MeshBasicMaterial({ map: garageTex, color: 0xedf2ef })
     );
-    garageBackdrop.position.set(0, 1.15, -4.1);
+    garageBackdrop.position.set(0, 1.35, -4.1);
     scene.add(garageBackdrop);
 
-    // 2. Concrete Garage Floor
+    // 2. Dark Seamless Concrete Floor Fade
     const floorCanvas = document.createElement('canvas');
     floorCanvas.width = 512;
     floorCanvas.height = 512;
     const fCtx = floorCanvas.getContext('2d');
     if (fCtx) {
-      const grad = fCtx.createRadialGradient(256, 240, 25, 256, 256, 256);
-      grad.addColorStop(0, '#313834');
-      grad.addColorStop(0.55, '#141816');
-      grad.addColorStop(1, '#060807');
+      const grad = fCtx.createRadialGradient(256, 256, 20, 256, 256, 250);
+      grad.addColorStop(0, 'rgba(28, 32, 30, 0.85)');
+      grad.addColorStop(0.55, 'rgba(13, 16, 15, 0.55)');
+      grad.addColorStop(1, 'rgba(6, 8, 7, 0.0)');
       fCtx.fillStyle = grad;
       fCtx.fillRect(0, 0, 512, 512);
     }
     const floorMesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(24, 16),
-      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(floorCanvas) })
+      new THREE.PlaneGeometry(22, 14),
+      new THREE.MeshBasicMaterial({
+        map: new THREE.CanvasTexture(floorCanvas),
+        transparent: true,
+        depthWrite: false,
+      })
     );
     floorMesh.rotation.x = -Math.PI / 2;
     floorMesh.position.set(0, -1.78, -0.5);
@@ -445,9 +460,13 @@ export function MachineShowcase() {
 
     const fullTex = loader.load('/assets/h2r-full.png');
     fullTex.colorSpace = THREE.SRGBColorSpace;
+    fullTex.anisotropy = maxAnisotropy;
+    fullTex.minFilter = THREE.LinearMipmapLinearFilter;
+    fullTex.magFilter = THREE.LinearFilter;
 
     const baseUniforms = {
       uMap: { value: fullTex },
+      uTexelSize: { value: new THREE.Vector2(1 / 2560, 1 / 1440) },
       uTime: { value: 0 },
       uBrightness: { value: 1.0 },
       uHighlight: { value: 0.0 },
@@ -490,6 +509,7 @@ export function MachineShowcase() {
         mesh: THREE.Mesh;
         uniforms: {
           uMap: { value: THREE.Texture };
+          uTexelSize: { value: THREE.Vector2 };
           uTime: { value: number };
           uBrightness: { value: number };
           uHighlight: { value: number };
@@ -503,8 +523,12 @@ export function MachineShowcase() {
     PROJECTS.forEach((proj) => {
       const pTex = loader.load(proj.partImage);
       pTex.colorSpace = THREE.SRGBColorSpace;
+      pTex.anisotropy = maxAnisotropy;
+      pTex.minFilter = THREE.LinearMipmapLinearFilter;
+      pTex.magFilter = THREE.LinearFilter;
       const pUniforms = {
         uMap: { value: pTex },
+        uTexelSize: { value: new THREE.Vector2(1 / 2560, 1 / 1440) },
         uTime: { value: 0 },
         uBrightness: { value: 1.0 },
         uHighlight: { value: 0.0 },
