@@ -9,7 +9,7 @@ Inspired visually by high-performance motorsport instrumentation and the Kawasak
 - **Live Garage Hero (`HeroGarage3D`):** Real-time Three.js WebGL workshop stage with custom GLSL specular sheen, volumetric lighting cones, dust motes, floor reflection, and pointer/scroll camera parallax.
 - **Scroll-Linked Mechanical Disassembly (`MachineShowcase`):** GSAP `ScrollTrigger` + Three.js inspection sequence mapping five core engineering builds to mechanical subsystems (`Cockpit`, `Aerodynamic Fairing`, `Engine / Supercharger Core`, `Braking Assembly`, `Gearbox`), paired with real-time 3D PBR extracted sub-assemblies (`ExtractedPart3D`) and interactive illustrative UI mockups.
 - **Signature Motorcycle Scroll Wheel (`ScrollWheel`):** Fixed right-edge vector wheel + brake caliper synchronized to page scroll progress on desktop, adapting into a compact progress badge on tablet and mobile while respecting `prefers-reduced-motion`.
-- **Full Portfolio Sections:** Rider bio (`AboutSection`), separated core vs. exploration skills (`ArsenalSection`), motorsport track milestones (`MilestonesSection`), engineering ethos (`MindsetSection`), and contact footer (`ContactSection`).
+- **Full Portfolio Sections:** Rider bio (`AboutSection`), separated core vs. exploration skills (`ArsenalSection`), motorsport track milestones (`MilestonesSection`), and contact footer (`ContactSection`).
 
 ## Tech Stack
 
@@ -47,7 +47,6 @@ aryan-portfolio/
         ├── ExtractedPart3D.tsx
         ├── ProjectMockups.tsx
         ├── MilestonesSection.tsx
-        ├── MindsetSection.tsx
         └── ContactSection.tsx
 ```
 

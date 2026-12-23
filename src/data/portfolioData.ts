@@ -364,12 +364,6 @@ export const MILESTONES: MilestoneEntry[] = [
   },
 ];
 
-export const MINDSET_STATEMENTS = [
-  "DON'T JUST USE THE MACHINE. UNDERSTAND IT.",
-  'IDEAS ARE CHEAP. EXECUTION IS THE ENGINE.',
-  'BUILD. TEST. BREAK. UNDERSTAND. REBUILD.',
-] as const;
-
 export const CONTACT_INFO = {
   email: 'aryanverma20052005@gmail.com',
   linkedin: 'https://www.linkedin.com/in/aryan-verma-257747418',

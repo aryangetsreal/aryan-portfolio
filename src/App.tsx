@@ -8,7 +8,6 @@ import { AboutSection } from './components/AboutSection';
 import { ArsenalSection } from './components/ArsenalSection';
 import { MachineShowcase } from './components/MachineShowcase';
 import { MilestonesSection } from './components/MilestonesSection';
-import { MindsetSection } from './components/MindsetSection';
 import { ContactSection } from './components/ContactSection';
 
 export function App() {
@@ -36,8 +35,6 @@ export function App() {
           <MachineShowcase />
           <GearSeparator />
           <MilestonesSection />
-          <GearSeparator />
-          <MindsetSection />
         </main>
 
         <ContactSection />
