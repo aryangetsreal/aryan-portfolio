@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ExternalLink, Lock, Layers, ChevronRight, Wrench } from 'lucide-react';
 import { PROJECTS, type MechanicalPartId, type ProjectEntry } from '../data/portfolioData';
+import { assetUrl } from '../lib/assetUrl';
 import { ExtractedPart3D } from './ExtractedPart3D';
 import {
   AyuMockup,
@@ -389,7 +390,7 @@ export function MachineShowcase() {
     const loader = new THREE.TextureLoader();
 
     // 1. Crisp Dark Garage Wall Backdrop (z = -4.1)
-    const garageTex = loader.load('/assets/garage-dark.jpg');
+    const garageTex = loader.load(assetUrl('/assets/garage-dark.jpg'));
     garageTex.colorSpace = THREE.SRGBColorSpace;
     garageTex.anisotropy = maxAnisotropy;
     const garageBackdrop = new THREE.Mesh(
@@ -450,7 +451,7 @@ export function MachineShowcase() {
     const BIKE_H = 4.1625;
     const bikeYOffset = 0.26;
 
-    const fullTex = loader.load('/assets/h2r-full.png');
+    const fullTex = loader.load(assetUrl('/assets/h2r-full.png'));
     fullTex.colorSpace = THREE.SRGBColorSpace;
     fullTex.anisotropy = maxAnisotropy;
     fullTex.minFilter = THREE.LinearMipmapLinearFilter;
@@ -945,12 +946,12 @@ export function MachineShowcase() {
 
             <div className="relative mt-6 overflow-hidden border border-[#858D89]/25 bg-[#060807]">
               <img
-                src="/assets/garage-dark.jpg"
+                src={assetUrl('/assets/garage-dark.jpg')}
                 alt="Dark high-performance engineering motorcycle garage"
                 className="h-56 w-full object-cover opacity-75 sm:h-72"
               />
               <img
-                src="/assets/h2r-3quarter.png"
+                src={assetUrl('/assets/h2r-3quarter.png')}
                 alt="Kawasaki Ninja H2R carbon-fibre superbike parked in engineering garage"
                 className="absolute inset-0 m-auto max-h-[84%] max-w-[90%] object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.95)]"
               />

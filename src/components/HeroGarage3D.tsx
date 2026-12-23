@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { assetUrl } from '../lib/assetUrl';
 
 const BIKE_VERTEX_SHADER = `
   varying vec2 vUv;
@@ -82,7 +83,7 @@ export function HeroGarage3D() {
     const loader = new THREE.TextureLoader();
 
     // 1. Dark Engineering Garage Wall Backdrop
-    const garageTex = loader.load('/assets/garage-dark.jpg');
+    const garageTex = loader.load(assetUrl('/assets/garage-dark.jpg'));
     garageTex.colorSpace = THREE.SRGBColorSpace;
     const wallMesh = new THREE.Mesh(
       new THREE.PlaneGeometry(20.5, 14.1),
@@ -113,7 +114,7 @@ export function HeroGarage3D() {
     scene.add(contactShadow);
 
     // 3. Real 3/4 Kawasaki Ninja H2R centered in the garage background
-    const bikeTex = loader.load('/assets/h2r-3quarter.png');
+    const bikeTex = loader.load(assetUrl('/assets/h2r-3quarter.png'));
     bikeTex.colorSpace = THREE.SRGBColorSpace;
     const BIKE_W = 5.45;
     const BIKE_H = 3.826;

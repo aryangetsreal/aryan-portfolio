@@ -1,3 +1,5 @@
+import { assetUrl } from '../lib/assetUrl';
+
 export type MechanicalPartId = 'cockpit' | 'fairing' | 'engine' | 'brakes' | 'gearbox';
 
 export interface CameraTargetSpec {
@@ -191,7 +193,7 @@ export const PROJECTS: ProjectEntry[] = [
     componentRole: 'Monitoring, visibility & system control',
     componentConnection:
       'Just as a superbike cockpit surfaces boost, revs, and telemetry in one glance, Limitroom keeps AI coding quotas and reset windows visible without leaving your workspace.',
-    partImage: '/assets/h2r-part-cockpit.png',
+    partImage: assetUrl('/assets/h2r-part-cockpit.png'),
     cameraTarget: { x: 1.55, y: 0.65, z: 4.95, detachX: 0.22, detachY: 0.22, detachZ: 0.36 },
   },
   {
@@ -222,7 +224,7 @@ export const PROJECTS: ProjectEntry[] = [
     componentRole: 'Shielding, protection & separating what must stay private',
     componentConnection:
       'The layered carbon fairing shields the chassis while channeling airflow cleanly. VEIL acts as a deterministic privacy shell around messy hospital records—stripping personal identifiers while preserving clinical substance.',
-    partImage: '/assets/h2r-part-fairing.png',
+    partImage: assetUrl('/assets/h2r-part-fairing.png'),
     cameraTarget: { x: 1.75, y: 0.28, z: 4.95, detachX: 0.26, detachY: 0.14, detachZ: 0.42 },
   },
   {
@@ -253,7 +255,7 @@ export const PROJECTS: ProjectEntry[] = [
     componentRole: 'Observing complex signals & interpreting system health',
     componentConnection:
       'Engine telemetry reads subtle deviations against operating baselines before failure occurs. AYU explores comparing patient vitals against their own 7-day baseline alongside NEWS2 and qSOFA concepts.',
-    partImage: '/assets/h2r-part-engine.png',
+    partImage: assetUrl('/assets/h2r-part-engine.png'),
     cameraTarget: { x: 0.22, y: 0.15, z: 4.95, detachX: -0.06, detachY: 0.14, detachZ: 0.44 },
   },
   {
@@ -284,7 +286,7 @@ export const PROJECTS: ProjectEntry[] = [
     componentRole: 'Stopping escalation & responding when something goes wrong',
     componentConnection:
       'High-performance radial calipers and drilled twin rotors deliver decisive intervention under pressure. W.A.P.A.S. intercepts suspicious fraud links and organizes post-incident evidence for bank recovery.',
-    partImage: '/assets/h2r-part-brakes.png',
+    partImage: assetUrl('/assets/h2r-part-brakes.png'),
     cameraTarget: { x: 2.35, y: -0.22, z: 5.15, detachX: -0.15, detachY: 0.16, detachZ: 0.42 },
   },
   {
@@ -314,7 +316,7 @@ export const PROJECTS: ProjectEntry[] = [
     componentRole: 'Structured transformation from input to deterministic output',
     componentConnection:
       'A transmission translates raw mechanical motion through exact gear ratios into controlled output. SyntaXLab is an early foundation exploring how custom syntax mappings are validated before future parsing and execution stages.',
-    partImage: '/assets/h2r-part-gearbox.png',
+    partImage: assetUrl('/assets/h2r-part-gearbox.png'),
     cameraTarget: { x: -0.12, y: -0.18, z: 5.15, detachX: -0.14, detachY: 0.12, detachZ: 0.44 },
   },
 ];
@@ -372,5 +374,5 @@ export const CONTACT_INFO = {
   email: 'aryanverma20052005@gmail.com',
   linkedin: 'https://www.linkedin.com/in/aryan-verma-257747418',
   github: 'https://github.com/aryangetsreal',
-  resume: '/assets/Aryan-Verma-Resume.pdf',
+  resume: assetUrl('/assets/Aryan-Verma-Resume.pdf'),
 } as const;
