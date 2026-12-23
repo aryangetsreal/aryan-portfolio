@@ -181,9 +181,6 @@ export function ScrollWheel() {
       >
         {/* Telemetry readout tag docked cleanly above wheel */}
         <div className="mb-2 mr-3 flex flex-col items-end rounded-sm border border-[#858D89]/25 bg-[#080A09]/92 px-2.5 py-1 backdrop-blur-sm">
-          <span className="font-mono text-[8px] tracking-[0.2em] text-[#929B96]">
-            WHEEL
-          </span>
           <span className="font-mono text-xs font-semibold tracking-wider text-[#E8EFEB]">
             <span className="text-[#00C853]">{paddedPercent}</span>%
           </span>
@@ -228,7 +225,6 @@ export function ScrollWheel() {
 
         {/* Vertical track scale bar */}
         <div className="mr-3 mt-2.5 flex items-center gap-2">
-          <span className="font-mono text-[9px] tracking-[0.2em] text-[#858D89]">TRK</span>
           <div className="relative h-16 w-[3px] overflow-hidden bg-[#111513] ring-1 ring-[#858D89]/25">
             <motion.div
               className="absolute bottom-0 left-0 right-0 origin-bottom bg-gradient-to-t from-[#006B3C] to-[#00C853]"
@@ -256,12 +252,9 @@ export function ScrollWheel() {
         >
           <WheelSvg idPrefix="mobile-wheel" className="h-full w-full" />
         </motion.div>
-        <div className="flex items-baseline gap-1 leading-none">
-          <span className="font-mono text-[8px] tracking-[0.16em] text-[#929B96]">TRK</span>
-          <span className="font-mono text-[10px] font-semibold text-[#E8EFEB]">
-            <span className="text-[#00C853]">{paddedPercent}</span>%
-          </span>
-        </div>
+        <span className="font-mono text-[11px] font-semibold leading-none text-[#E8EFEB]">
+          <span className="text-[#00C853]">{paddedPercent}</span>%
+        </span>
       </div>
     </>
   );

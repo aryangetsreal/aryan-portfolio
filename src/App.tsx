@@ -15,7 +15,6 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="garage-atmosphere relative min-h-screen bg-[#060807] text-[#E8EFEB]">
-        {/* Skip link for keyboard accessibility */}
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[#00C853] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-[#080A09]"
@@ -29,45 +28,15 @@ export function App() {
 
         <main id="main-content">
           <HeroSection />
-
-          <GearSeparator
-            fromSector="BAY // 00"
-            toSector="BAY // 01"
-            label="RIDER TELEMETRY"
-          />
-
+          <GearSeparator />
           <AboutSection />
-
-          <GearSeparator
-            fromSector="BAY // 01"
-            toSector="BAY // 02"
-            label="WORKSHOP ARSENAL"
-          />
-
+          <GearSeparator />
           <ArsenalSection />
-
-          <GearSeparator
-            fromSector="BAY // 02"
-            toSector="BAY // 03"
-            label="NINJA H2R DISASSEMBLY"
-          />
-
+          <GearSeparator />
           <MachineShowcase />
-
-          <GearSeparator
-            fromSector="BAY // 03"
-            toSector="BAY // 04"
-            label="TRACK SECTORS"
-          />
-
+          <GearSeparator />
           <MilestonesSection />
-
-          <GearSeparator
-            fromSector="BAY // 04"
-            toSector="BAY // 05"
-            label="ENGINEERING ETHOS"
-          />
-
+          <GearSeparator />
           <MindsetSection />
         </main>
 

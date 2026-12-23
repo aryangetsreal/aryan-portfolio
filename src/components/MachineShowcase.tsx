@@ -231,29 +231,24 @@ function InspectionReportPanel({
   onToggleMockup: () => void;
 }) {
   return (
-    <div className="flex max-h-[calc(100vh-10rem)] flex-col overflow-y-auto border border-[#858D89]/30 bg-[#080A09]/92 p-4 shadow-2xl backdrop-blur-md">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#858D89]/20 pb-2">
-        <div className="flex items-center gap-2.5">
+    <div className="flex max-h-[calc(100vh-10rem)] flex-col overflow-y-auto border border-[#858D89]/30 bg-[#080A09]/92 p-5 shadow-2xl backdrop-blur-md">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#858D89]/20 pb-3">
+        <div className="flex items-baseline gap-3">
           <span className="font-display text-3xl font-extrabold leading-none text-[#00C853]">
             {project.number}
           </span>
-          <div>
-            <div className="font-mono text-[10px] tracking-[0.2em] text-[#00C853]">
-              {project.componentCode}
-            </div>
-            <div className="font-mono text-[10px] tracking-[0.14em] text-[#929B96]">
-              {project.componentName}
-            </div>
-          </div>
+          <span className="font-mono text-xs tracking-[0.14em] text-[#929B96]">
+            {project.componentName}
+          </span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="border border-[#00C853]/50 bg-[#00C853]/12 px-2 py-0.5 font-mono text-[9px] font-semibold tracking-[0.14em] text-[#00C853]">
+          <span className="border border-[#00C853]/50 bg-[#00C853]/12 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.1em] text-[#00C853]">
             {project.stageBadge}
           </span>
           <button
             type="button"
             onClick={onToggleMockup}
-            className="inline-flex items-center gap-1.5 border border-[#858D89]/35 bg-[#111513] px-2.5 py-0.5 font-mono text-[9px] tracking-[0.14em] text-[#E8EFEB] transition-colors hover:border-[#00C853] hover:text-[#00C853]"
+            className="inline-flex items-center gap-1.5 border border-[#858D89]/35 bg-[#111513] px-2.5 py-0.5 font-mono text-[10px] tracking-[0.12em] text-[#E8EFEB] transition-colors hover:border-[#00C853] hover:text-[#00C853]"
           >
             <Layers className="h-3 w-3 text-[#00C853]" aria-hidden="true" />
             <span>{showMockup ? 'REPORT' : 'UI MOCKUP'}</span>
@@ -261,51 +256,48 @@ function InspectionReportPanel({
         </div>
       </div>
 
-      <div className="mt-2.5">
-        <h3 className="font-display text-2xl font-extrabold uppercase leading-none tracking-[0.04em] text-[#E8EFEB] sm:text-3xl">
+      <div className="mt-3">
+        <h3 className="font-display text-3xl font-extrabold uppercase leading-none tracking-[0.04em] text-[#E8EFEB]">
           {project.name}
         </h3>
-        <p className="mt-1 text-xs font-medium leading-snug text-[#E8EFEB]/95 sm:text-[13px]">
+        <p className="mt-1.5 text-sm font-medium leading-snug text-[#E8EFEB]/95">
           {project.tagline}
         </p>
       </div>
 
-      <div className="mt-2 border-l-2 border-[#00C853] bg-[#111513]/90 px-3 py-1.5">
-        <div className="font-mono text-[9px] tracking-[0.18em] text-[#00C853]">
-          MECHANICAL CONNECTION // {project.componentRole.toUpperCase()}
-        </div>
-        <p className="mt-0.5 text-[11px] leading-snug text-[#929B96]">{project.componentConnection}</p>
-      </div>
+      <p className="mt-2.5 border-l-2 border-[#00C853] bg-[#111513]/80 px-3 py-2 text-xs leading-relaxed text-[#929B96]">
+        {project.componentConnection}
+      </p>
 
       {showMockup ? (
-        <div className="mt-2.5">{renderInteractiveMockup(project.id)}</div>
+        <div className="mt-3">{renderInteractiveMockup(project.id)}</div>
       ) : (
-        <div className="mt-2.5 space-y-2 text-[11px] leading-snug">
+        <div className="mt-3 space-y-2.5 text-xs leading-relaxed">
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <span className="font-mono text-[9px] tracking-[0.18em] text-[#858D89]">
-                PROBLEM ADDRESSED
+              <span className="font-mono text-[10px] tracking-[0.14em] text-[#858D89]">
+                PROBLEM
               </span>
               <p className="mt-0.5 text-[#929B96]">{project.problem}</p>
             </div>
             <div>
-              <span className="font-mono text-[9px] tracking-[0.18em] text-[#858D89]">
-                IMPLEMENTATION
+              <span className="font-mono text-[10px] tracking-[0.14em] text-[#858D89]">
+                BUILT
               </span>
               <p className="mt-0.5 text-[#E8EFEB]/90">{project.built}</p>
             </div>
           </div>
 
-          <div className="grid gap-3 border-y border-[#858D89]/15 py-2 sm:grid-cols-2">
+          <div className="grid gap-3 border-y border-[#858D89]/15 py-2.5 sm:grid-cols-2">
             <div>
-              <span className="font-mono text-[9px] tracking-[0.18em] text-[#858D89]">
+              <span className="font-mono text-[10px] tracking-[0.14em] text-[#858D89]">
                 STATUS
               </span>
               <p className="mt-0.5 text-[#929B96]">{project.stage}</p>
             </div>
             <div>
-              <span className="font-mono text-[9px] tracking-[0.18em] text-[#00C853]">
-                CONTRIBUTION ({project.contributionType.toUpperCase()})
+              <span className="font-mono text-[10px] tracking-[0.14em] text-[#00C853]">
+                {project.contributionType.toUpperCase()}
               </span>
               <p className="mt-0.5 text-[#E8EFEB]/90">{project.contribution}</p>
             </div>
@@ -315,7 +307,7 @@ function InspectionReportPanel({
             {project.technologies.map((tech) => (
               <span
                 key={tech}
-                className="border border-[#858D89]/25 bg-[#111513] px-2 py-0.5 font-mono text-[9px] text-[#E8EFEB]/90"
+                className="border border-[#858D89]/25 bg-[#111513] px-2.5 py-0.5 font-mono text-[10px] text-[#E8EFEB]/90"
               >
                 {tech}
               </span>
@@ -324,19 +316,19 @@ function InspectionReportPanel({
         </div>
       )}
 
-      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#858D89]/20 pt-2">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#858D89]/20 pt-2.5">
         {project.repoUrl ? (
           <a
             href={project.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.14em] text-[#E8EFEB] transition-colors hover:text-[#00C853]"
+            className="inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.1em] text-[#E8EFEB] transition-colors hover:text-[#00C853]"
           >
-            <span>VIEW REPOSITORY // {project.repoLabel}</span>
+            <span>{project.repoLabel}</span>
             <ExternalLink className="h-3.5 w-3.5 text-[#00C853]" aria-hidden="true" />
           </a>
         ) : (
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.14em] text-[#929B96]">
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.1em] text-[#929B96]">
             <Lock className="h-3.5 w-3.5 text-[#858D89]" aria-hidden="true" />
             <span>{project.repoLabel}</span>
           </span>
@@ -830,14 +822,11 @@ export function MachineShowcase() {
             {activeChapter === -1 && (
               <div className="pointer-events-none absolute inset-x-0 top-20 z-20 mx-auto max-w-7xl px-8 pr-32 xl:pr-36">
                 <div className="max-w-2xl border-l-2 border-[#00C853] bg-[#080A09]/72 px-5 py-4 backdrop-blur-sm">
-                  <span className="font-mono text-[11px] tracking-[0.24em] text-[#00C853]">
-                    03 // MACHINE DISASSEMBLY EXHIBITION
-                  </span>
-                  <h2 className="mt-1 font-display text-4xl font-extrabold uppercase tracking-[0.04em] text-[#E8EFEB] xl:text-5xl">
+                  <h2 className="font-display text-4xl font-extrabold uppercase tracking-[0.04em] text-[#E8EFEB] xl:text-5xl">
                     EVERY MACHINE HAS A STORY. THIS ONE IS BUILT FROM MY WORK.
                   </h2>
-                  <p className="mt-2 font-mono text-xs tracking-[0.14em] text-[#929B96]">
-                    SCROLL OR CLICK ANY GREEN COMPONENT PIN ON THE H2R TO DISASSEMBLE AND INSPECT.
+                  <p className="mt-2 text-sm text-[#929B96]">
+                    Scroll or click any green pin on the H2R to disassemble and inspect each project.
                   </p>
                 </div>
               </div>
@@ -847,15 +836,12 @@ export function MachineShowcase() {
             {activeChapter === 5 && (
               <div className="pointer-events-none absolute inset-x-0 top-20 z-20 mx-auto max-w-7xl px-8 pr-32 xl:pr-36">
                 <div className="max-w-2xl border-l-2 border-[#00C853] bg-[#080A09]/75 px-5 py-4 backdrop-blur-sm">
-                  <span className="font-mono text-[11px] tracking-[0.24em] text-[#00C853]">
-                    REASSEMBLY COMPLETE // 05 OF 05 SYSTEMS
-                  </span>
-                  <h2 className="mt-1 font-display text-4xl font-extrabold uppercase tracking-[0.04em] text-[#E8EFEB]">
+                  <h2 className="font-display text-4xl font-extrabold uppercase tracking-[0.04em] text-[#E8EFEB]">
                     ONE MACHINE. FIVE ENGINEERING SYSTEMS.
                   </h2>
                   <p className="mt-2 text-sm text-[#929B96]">
                     Cockpit telemetry, carbon privacy shell, engine diagnostics, safety braking,
-                    and transmission rules—reassembled into a complete engineering body of work.
+                    and transmission rules—reassembled into one body of work.
                   </p>
                 </div>
               </div>
@@ -872,21 +858,14 @@ export function MachineShowcase() {
                   <div className="pointer-events-auto lg:col-span-6">
                     <div className="relative flex flex-col justify-between">
                       <div className="mt-28 w-full max-w-[380px] border border-[#00C853]/35 bg-[#080A09]/82 p-3 backdrop-blur-md xl:mt-36">
-                        <div className="flex items-center justify-between border-b border-[#858D89]/20 pb-1.5 font-mono text-[9px] tracking-[0.18em]">
-                          <span className="text-[#00C853]">
-                            EXTRACTED ASSEMBLY // {activeProject.partId.toUpperCase()}
-                          </span>
-                          <span className="text-[#858D89]">3D PBR VIEW</span>
+                        <div className="border-b border-[#858D89]/20 pb-1.5 font-mono text-[10px] tracking-[0.14em] text-[#00C853]">
+                          {activeProject.componentName}
                         </div>
                         <ExtractedPart3D
                           partId={activeProject.partId}
                           active
                           className="h-[195px] w-full"
                         />
-                        <div className="flex items-center justify-between border-t border-[#858D89]/15 pt-1.5 font-mono text-[9px] text-[#929B96]">
-                          <span>{activeProject.componentName}</span>
-                          <span className="text-[#00C853]">DETACHED</span>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -956,8 +935,8 @@ export function MachineShowcase() {
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
           <div className="mb-10 border border-[#858D89]/25 bg-[#0B0E0D] p-5 sm:p-7">
             <div className="border-l-2 border-[#00C853] pl-4">
-              <span className="font-mono text-[11px] tracking-[0.24em] text-[#00C853]">
-                03 // MACHINE DISASSEMBLY EXHIBITION
+              <span className="font-mono text-xs tracking-[0.2em] text-[#00C853]">
+                PROJECTS
               </span>
               <h2 className="mt-1 font-display text-3xl font-extrabold uppercase tracking-[0.04em] text-[#E8EFEB] sm:text-5xl">
                 EVERY MACHINE HAS A STORY. THIS ONE IS BUILT FROM MY WORK.
@@ -976,8 +955,8 @@ export function MachineShowcase() {
                 className="absolute inset-0 m-auto max-h-[84%] max-w-[90%] object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.95)]"
               />
             </div>
-            <p className="mt-4 font-mono text-[11px] tracking-[0.14em] text-[#929B96]">
-              EACH COMPONENT OF THE NINJA H2R MAPS TO A VERIFIED ENGINEERING BUILD BELOW.
+            <p className="mt-4 text-sm text-[#929B96]">
+              Each component of the Ninja H2R maps to one of my builds below.
             </p>
           </div>
 
@@ -990,31 +969,24 @@ export function MachineShowcase() {
                   className="border border-[#858D89]/25 bg-[#111513] p-5 sm:p-6"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#858D89]/20 pb-3">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-baseline gap-3">
                       <span className="font-display text-4xl font-extrabold text-[#00C853]">
                         {project.number}
                       </span>
-                      <div>
-                        <div className="font-mono text-[10px] tracking-[0.18em] text-[#00C853]">
-                          {project.componentCode}
-                        </div>
-                        <h3 className="font-display text-2xl font-extrabold uppercase text-[#E8EFEB]">
-                          {project.name}
-                        </h3>
-                      </div>
+                      <h3 className="font-display text-2xl font-extrabold uppercase text-[#E8EFEB]">
+                        {project.name}
+                      </h3>
                     </div>
-                    <span className="border border-[#00C853]/50 bg-[#00C853]/10 px-2.5 py-1 font-mono text-[9px] font-semibold tracking-[0.16em] text-[#00C853]">
+                    <span className="border border-[#00C853]/50 bg-[#00C853]/10 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.12em] text-[#00C853]">
                       {project.stageBadge}
                     </span>
                   </div>
 
                   <div className="mt-4 grid gap-4 md:grid-cols-12 md:items-center">
                     <div className="relative overflow-hidden border border-[#858D89]/20 bg-[#060807] p-3 md:col-span-5">
-                      <div className="mb-1 flex items-center justify-between font-mono text-[9px] tracking-[0.16em] text-[#858D89]">
-                        <span className="flex items-center gap-1 text-[#00C853]">
-                          <Wrench className="h-3 w-3" aria-hidden="true" />
-                          {project.componentName}
-                        </span>
+                      <div className="mb-1 flex items-center gap-1.5 font-mono text-[10px] tracking-[0.12em] text-[#00C853]">
+                        <Wrench className="h-3 w-3" aria-hidden="true" />
+                        <span>{project.componentName}</span>
                       </div>
                       <img
                         src={project.partImage}

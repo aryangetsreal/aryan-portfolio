@@ -28,8 +28,8 @@ export function ContactSection() {
         <div className="grid items-end gap-12 lg:grid-cols-12">
           {/* Left CTA Block */}
           <div className="lg:col-span-7">
-            <span className="font-mono text-[11px] tracking-[0.24em] text-[#00C853]">
-              06 // THE FINISH LINE
+            <span className="font-mono text-xs tracking-[0.2em] text-[#00C853]">
+              CONTACT
             </span>
             <h2 className="mt-2 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-[0.03em] text-[#E8EFEB] sm:text-6xl lg:text-7xl">
               HAVE SOMETHING
@@ -100,10 +100,6 @@ export function ContactSection() {
 
           {/* Right Closing H2-Inspired Mechanical Visual + Return to Top */}
           <div className="flex flex-col items-start justify-between gap-6 border border-[#858D89]/20 bg-[#111513] p-5 lg:col-span-5">
-            <div className="flex w-full items-center justify-between font-mono text-[10px] tracking-[0.2em] text-[#929B96]">
-              <span>CHASSIS TAILPIECE // AV-30</span>
-              <span className="text-[#00C853]">BENGALURU, IN</span>
-            </div>
 
             {/* Closing H2-inspired tail cowl + trellis wireframe visual */}
             <svg

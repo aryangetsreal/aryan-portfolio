@@ -67,7 +67,6 @@ export function Navbar() {
         aria-label="Primary navigation"
         className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:pr-32 xl:pr-36"
       >
-        {/* Custom H2-inspired angular monogram */}
         <a
           href="#home"
           className="group flex shrink-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-[#00C853]"
@@ -82,18 +81,12 @@ export function Navbar() {
             <polygon points="18,4 26,4 34,24 26,24" fill="#00C853" />
             <line x1="12" y1="16" x2="25" y2="16" stroke="#080A09" strokeWidth="2.5" />
           </svg>
-          <div className="flex flex-col whitespace-nowrap leading-none">
-            <span className="font-display text-lg font-bold tracking-[0.14em] text-[#E8EFEB]">
-              ARYAN VERMA
-            </span>
-            <span className="font-mono text-[9px] tracking-[0.22em] text-[#858D89]">
-              AV // NST-30
-            </span>
-          </div>
+          <span className="whitespace-nowrap font-display text-xl font-bold tracking-[0.12em] text-[#E8EFEB]">
+            ARYAN VERMA
+          </span>
         </a>
 
-        {/* Desktop links (lg+ so tablet 768px uses clean drawer) */}
-        <ul className="hidden items-center gap-0.5 lg:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
             return (
@@ -101,18 +94,17 @@ export function Navbar() {
                 <a
                   href={`#${item.id}`}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`relative flex items-center gap-1.5 whitespace-nowrap px-2.5 py-2 font-mono text-[11px] tracking-[0.16em] transition-colors xl:px-3 ${
+                  className={`relative flex items-center whitespace-nowrap px-3 py-2 font-mono text-xs tracking-[0.14em] transition-colors ${
                     isActive
                       ? 'text-[#00C853]'
                       : 'text-[#929B96] hover:text-[#E8EFEB]'
                   }`}
                 >
-                  <span className="text-[9px] text-[#858D89]/70">{item.code}</span>
                   <span>{item.label}</span>
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute bottom-0.5 left-2.5 right-2.5 h-[2px] bg-[#00C853]"
+                      className="absolute bottom-0.5 left-3 right-3 h-[2px] bg-[#00C853]"
                     />
                   )}
                 </a>
@@ -121,24 +113,16 @@ export function Navbar() {
           })}
         </ul>
 
-        {/* Right status + shortcut */}
-        <div className="hidden shrink-0 items-center gap-3 lg:flex">
-          <div className="hidden items-center gap-2 border border-[#858D89]/25 bg-[#111513]/80 px-2.5 py-1 xl:flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#00C853] shadow-[0_0_6px_#00C853]" />
-            <span className="whitespace-nowrap font-mono text-[10px] tracking-[0.18em] text-[#929B96]">
-              SYSTEM: <span className="text-[#E8EFEB]">ONLINE</span>
-            </span>
-          </div>
+        <div className="hidden shrink-0 items-center lg:flex">
           <a
             href="#contact"
-            className="chamfer-sm inline-flex items-center gap-1.5 whitespace-nowrap bg-[#00C853] px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#080A09] transition-colors hover:bg-[#00E676]"
+            className="chamfer-sm inline-flex items-center gap-1.5 whitespace-nowrap bg-[#00C853] px-4 py-1.5 font-mono text-xs font-semibold tracking-[0.14em] text-[#080A09] transition-colors hover:bg-[#00E676]"
           >
             <span>CONNECT</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
 
-        {/* Mobile & Tablet menu trigger */}
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
@@ -151,19 +135,11 @@ export function Navbar() {
         </button>
       </nav>
 
-      {/* Mobile & Tablet Drawer */}
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
           className="border-b border-[#858D89]/25 bg-[#080A09]/98 px-5 pb-6 pt-3 backdrop-blur-lg lg:hidden"
         >
-          <div className="mb-3 flex items-center justify-between border-b border-[#858D89]/15 pb-2 font-mono text-[10px] tracking-[0.2em] text-[#929B96]">
-            <span>MODE: ENGINEERING</span>
-            <span className="flex items-center gap-1.5 text-[#00C853]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#00C853]" />
-              SYSTEM: ONLINE
-            </span>
-          </div>
           <ul className="space-y-1">
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;
@@ -179,7 +155,6 @@ export function Navbar() {
                     }`}
                   >
                     <span>{item.label}</span>
-                    <span className="text-[10px] text-[#858D89]">{item.code}</span>
                   </a>
                 </li>
               );

@@ -40,10 +40,8 @@ export function AboutSection() {
       className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24 lg:pr-32 xl:pr-36"
     >
       {/* Section Header */}
-      <div className="mb-12 flex flex-col gap-3 border-l-2 border-[#00C853] pl-4">
-        <span className="font-mono text-[11px] tracking-[0.24em] text-[#00C853]">
-          01 // THE RIDER
-        </span>
+      <div className="mb-12 flex flex-col gap-2 border-l-2 border-[#00C853] pl-4">
+        <span className="font-mono text-xs tracking-[0.2em] text-[#00C853]">ABOUT</span>
         <h2 className="font-display text-4xl font-extrabold uppercase tracking-[0.04em] text-[#E8EFEB] sm:text-5xl lg:text-6xl">
           THE MIND BEHIND THE MACHINE.
         </h2>
@@ -53,16 +51,6 @@ export function AboutSection() {
         {/* Custom Mechanical Engineering Visual (No stock photo) */}
         <div className="lg:col-span-5">
           <div className="carbon-weave relative border border-[#858D89]/25 p-5">
-            {/* Corner panel fasteners */}
-            <span className="absolute left-2 top-2 h-1.5 w-1.5 rounded-full bg-[#858D89]/60" aria-hidden="true" />
-            <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-[#858D89]/60" aria-hidden="true" />
-            <span className="absolute bottom-2 left-2 h-1.5 w-1.5 rounded-full bg-[#858D89]/60" aria-hidden="true" />
-            <span className="absolute bottom-2 right-2 h-1.5 w-1.5 rounded-full bg-[#858D89]/60" aria-hidden="true" />
-
-            <div className="mb-3 flex items-center justify-between border-b border-[#858D89]/20 pb-2 font-mono text-[10px] tracking-[0.2em] text-[#929B96]">
-              <span>SPEC // IMPELLER &amp; CHASSIS</span>
-              <span className="text-[#00C853]">LOCATION: BENGALURU</span>
-            </div>
 
             {/* Interactive SVG Engineering Blueprint */}
             <svg
@@ -162,8 +150,8 @@ export function AboutSection() {
             </svg>
 
             {/* Interactive Node Readout */}
-            <div className="mt-3 border border-[#858D89]/20 bg-[#080A09] p-3.5">
-              <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.2em]">
+            <div className="mt-3 border border-[#858D89]/20 bg-[#080A09] p-4">
+              <div className="flex items-center justify-between font-mono text-xs">
                 <span className="text-[#00C853]">{activeNode.code}</span>
                 <div className="flex gap-1.5">
                   {BLUEPRINT_NODES.map((n) => (
@@ -213,19 +201,6 @@ export function AboutSection() {
               building practical projects across native macOS software, privacy engineering,
               clinical decision support, and language tooling.
             </p>
-          </div>
-
-          {/* Technical annotation bar */}
-          <div className="mt-8 flex flex-wrap gap-3 border-y border-[#858D89]/20 py-4 font-mono text-[11px] tracking-[0.18em] text-[#929B96]">
-            <span className="border border-[#858D89]/25 bg-[#111513] px-3 py-1 text-[#E8EFEB]">
-              INSTITUTION: NST BENGALURU
-            </span>
-            <span className="border border-[#858D89]/25 bg-[#111513] px-3 py-1">
-              DEGREE: B.TECH CSE (2030)
-            </span>
-            <span className="border border-[#006B3C] bg-[#006B3C]/15 px-3 py-1 text-[#00C853]">
-              MODE: ENGINEERING
-            </span>
           </div>
 
           {/* 01 LEARN — 04 IMPROVE Grid */}
