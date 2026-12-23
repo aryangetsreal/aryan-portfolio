@@ -372,4 +372,5 @@ export const CONTACT_INFO = {
   email: 'aryanverma20052005@gmail.com',
   linkedin: 'https://www.linkedin.com/in/aryan-verma-257747418',
   github: 'https://github.com/aryangetsreal',
+  resume: '/assets/Aryan-Verma-Resume.pdf',
 } as const;
