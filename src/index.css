@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #00C853;
+  --color-accent-deep: #006B3C;
+  --color-obsidian: #080A09;
+  --color-carbon: #111513;
+  --color-steel: #858D89;
+  --color-silver: #E8EFEB;
+  --color-muted: #929B96;
+
+  --font-display: "Barlow Condensed", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #080A09;
+    color: #E8EFEB;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: #060807;
+  }
+
+  /* Note: avoid overflow-x: hidden on html/body ancestors so sticky scenes work cleanly */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  /* Subtle dark concrete & overhead workshop lighting atmosphere */
+  .garage-atmosphere {
+    background-color: #060807;
+    background-image:
+      radial-gradient(ellipse 75% 45% at 50% 0%, rgba(232, 239, 235, 0.035), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 20% 65%, rgba(0, 107, 60, 0.045), transparent 65%),
+      linear-gradient(to bottom, #060807 0%, #0a0d0c 50%, #060807 100%);
+  }
+
+  :focus-visible {
+    outline: 2px solid #00C853;
+    outline-offset: 3px;
+  }
+}
+
+/* Carbon fibre micro-weave texture */
+.carbon-weave {
+  background-color: #111513;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.02) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(0, 0, 0, 0.35) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255, 255, 255, 0.015) 25%, #111513 25%);
+  background-position: 8px 0, 8px 0, 0 0, 0 0;
+  background-size: 16px 16px;
+}
+
+/* Subtle engineering grid */
+.tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(133, 141, 137, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(133, 141, 137, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Brushed metal diagonal sheen */
+.brushed-metal {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(232, 239, 235, 0.012) 0px,
+    rgba(232, 239, 235, 0.012) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Chamfered corner utility */
+.chamfer-panel {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+}
+
+.chamfer-sm {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% 100%,
+    8px 100%,
+    0 calc(100% - 8px)
+  );
+}
+
+/* Custom desktop pointer mode */
+@media (hover: hover) and (pointer: fine) {
+  .has-custom-cursor,
+  .has-custom-cursor a,
+  .has-custom-cursor button {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .has-custom-cursor,
+  .has-custom-cursor a,
+  .has-custom-cursor button {
+    cursor: auto;
+  }
+}
